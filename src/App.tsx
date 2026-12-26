@@ -59,12 +59,11 @@ function App() {
 
                 <div className="mt-4">
                   <SearchBar
-                    search={search}
-                    onSearchChange={setSearch}
-                    onSubmit={() =>
-                      submitSearch(search)
-                    }
-                  />
+  search={search}
+  onSearchChange={setSearch}
+  onSubmit={() => submitSearch(search)}
+  onClear={() => submitSearch('')}
+/>
                 </div>
               </div>
 

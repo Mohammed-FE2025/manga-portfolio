@@ -2,12 +2,15 @@ interface SearchBarProps {
   search: string
   onSearchChange: (value: string) => void
   onSubmit: () => void
+  onClear: () => void
 }
 
 function SearchBar({
   search,
   onSearchChange,
   onSubmit,
+  onClear,
+  
 }: SearchBarProps) {
   function handleSubmit(
     event: React.FormEvent<HTMLFormElement>,
@@ -68,9 +71,7 @@ function SearchBar({
           {search && (
             <button
               type="button"
-              onClick={() =>
-                onSearchChange('')
-              }
+            onClick={onClear}
               aria-label="Clear search"
               className="
                 absolute

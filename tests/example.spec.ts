@@ -1,7 +1,6 @@
-import { test, expect } from '@playwright/test';
-
+import { test, expect, type Page } from '@playwright/test';
 // Provide predictable responses from the MangaDex API
-async function mockMangaApi(page: any) {
+async function mockMangaApi(page: Page) {
   await page.route('**/api/mangadex**', async (route) => {
     const url = new URL(route.request().url());
     const path = url.searchParams.get('path');
@@ -180,4 +179,40 @@ test('user can open manga details', async ({ page }) => {
   await expect(
     page.getByText('A dark fantasy manga.')
   ).toBeVisible();
+});
+
+test('clearing search removes previous search results', async ({ page }) => {
+  await mockMangaApi(page);
+
+  await page.goto('/');
+
+  const searchInput = page.getByRole('searchbox', {
+    name: 'Search manga',
+  });
+
+  // Search for Berserk
+  await searchInput.fill('Berserk');
+
+  await page.getByRole('button', {
+    name: 'Search',
+    exact: true,
+  }).click();
+
+  // Confirm Berserk appears
+  const berserkLink = page.getByRole('link', {
+    name: 'View details for Berserk',
+  });
+
+  await expect(berserkLink).toBeVisible();
+
+  // Clear the search
+  await page.getByRole('button', {
+    name: 'Clear search',
+  }).click();
+
+  // Confirm the search field is empty
+  await expect(searchInput).toHaveValue('');
+
+  // We expect the old results to disappear
+  await expect(berserkLink).toBeHidden();
 });
