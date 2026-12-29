@@ -62,7 +62,7 @@ function App() {
   search={search}
   onSearchChange={setSearch}
   onSubmit={() => submitSearch(search)}
-  onClear={() => setSearch('')}
+onClear={() => submitSearch('')}
 />
                 </div>
               </div>
